@@ -2751,3 +2751,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** Report modality-specific error and abstention; no measured Copilot product parity.
 
 References: [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Media understanding and shot-level multimodal evidence.** The README documents canonical content, image/PDF/audio pipelines, asynchronous ingestion, ACL-aware hybrid retrieval and a video extension architecture. The media adapters below are proposed, not existing video capabilities.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Shot-level media normalization
+
+![Multimodal-Enterprise-Copilot: Shot-level media normalization](docs/graphics/netflix/01-shot-level-media-normalization.svg)
+
+**Concept and step-by-step architecture:** Decode authorized test video, identify candidate shot boundaries and align audio transcript with source timestamps. Store versioned canonical records retaining modality, time ranges and asset identity; missing modality is explicit.
+
+**Diagram reading guide:** Authorized video → Shot boundaries and frames; Authorized video → Audio and transcript; Shot boundaries and frames → Timecoded canonical record; Audio and transcript → Timecoded canonical record; Timecoded canonical record → Private index. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend documented video extension and canonical content model with shot IDs and timecodes. Add independent video decoder and transcription adapters; preserve current image and audio ingestion contracts.
+
+**Expected outputs, failure handling and validation:** Validate timestamp ordering, corrupt media and unsupported codecs; no inferred content from unavailable modality.
+
+### 02. Multimodal shot embedding
+
+![Multimodal-Enterprise-Copilot: Multimodal shot embedding](docs/graphics/netflix/02-multimodal-shot-embedding.svg)
+
+**Concept and step-by-step architecture:** Encode modalities independently and combine only aligned time windows using explicitly selected fusion method. Version encoder, dimensions and fusion weights before indexing.
+
+**Diagram reading guide:** Pinned shot → Visual encoder; Pinned shot → Audio encoder; Pinned shot → Text encoder; Visual encoder → Aligned representation; Audio encoder → Aligned representation; Text encoder → Aligned representation; Aligned representation → Vector index. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse embedding lifecycle and vector-store contract; introduce shot-aligned feature schema and offline baseline for fusion. No access to Netflix MediaFM weights is assumed.
+
+**Expected outputs, failure handling and validation:** Test absent audio, model dimension drift and cross-asset alignment; compare actual retrieval recall before promotion.
+
+### 03. Scene evidence retrieval
+
+![Multimodal-Enterprise-Copilot: Scene evidence retrieval](docs/graphics/netflix/03-scene-evidence-retrieval.svg)
+
+**Concept and step-by-step architecture:** Search permitted transcripts and visual features, fuse compatible ranks, expand neighboring shots within authorized asset bounds and return timecoded evidence.
+
+**Diagram reading guide:** Creative query → ACL-filtered lexical search; Creative query → ACL-filtered shot vectors; ACL-filtered lexical search → Temporal neighbor expansion; ACL-filtered shot vectors → Temporal neighbor expansion; Temporal neighbor expansion → Cited timecodes. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Adapt existing hybrid retrieval and reranker to shot records; add temporal neighbor metadata and deterministic citation verification, with permission checked before ranking.
+
+**Expected outputs, failure handling and validation:** Revoked assets and stale index entries excluded; no unsupported scene claim or private catalog access.
+
+### 04. Media extraction specialist join
+
+![Multimodal-Enterprise-Copilot: Media extraction specialist join](docs/graphics/netflix/04-media-extraction-specialist-join.svg)
+
+**Concept and step-by-step architecture:** Plan independent modalities only when necessary, synchronize required result contracts and resolve conflicts against actual source evidence. Distinguish inferred description from verified transcript.
+
+**Diagram reading guide:** Production question → Visual evidence; Production question → Dialogue evidence; Production question → Technical metadata; Visual evidence → Verified response; Dialogue evidence → Verified response; Technical metadata → Verified response. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse documented supervisor and specialist orchestration; add typed timecoded result fields and required-branch barrier before synthesis.
+
+**Expected outputs, failure handling and validation:** A failed modality remains missing; test slow branch and conflicting timecodes.
+
+### 05. Embargoed production asset controls
+
+![Multimodal-Enterprise-Copilot: Embargoed production asset controls](docs/graphics/netflix/05-embargoed-production-asset-controls.svg)
+
+**Concept and step-by-step architecture:** Filter by trusted project membership and asset permission before retrieval, check release embargo and permitted purpose, redact unnecessary content and recheck source version.
+
+**Diagram reading guide:** Authorized identity → Project and asset ACL; Project and asset ACL → Embargo and rights check; Embargo and rights check → Permitted chunks; Permitted chunks → Redacted answer. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend existing ACL filter and provenance model with asset-level scope and embargo state. Keep actual authorization deterministic outside generation.
+
+**Expected outputs, failure handling and validation:** Test revoked permission, cross-project query and poisoned subtitle; no access to unreleased Netflix assets.
+
+### 06. Multimodal media evaluation
+
+![Multimodal-Enterprise-Copilot: Multimodal media evaluation](docs/graphics/netflix/06-multimodal-media-evaluation.svg)
+
+**Concept and step-by-step architecture:** Use licensed or synthetic test assets with labeled scene ranges, evaluate boundary detection, retrieval recall and citation overlap independently; test permission refusal separately.
+
+**Diagram reading guide:** Fictional labeled scenes → Shot-boundary accuracy; Fictional labeled scenes → Cross-modal recall; Fictional labeled scenes → Timecode grounding; Shot-boundary accuracy → Safety release gate; Cross-modal recall → Safety release gate; Timecode grounding → Safety release gate. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend documented evaluation plan with timestamp fixtures, modality ablation and baseline comparison; record source and model revision.
+
+**Expected outputs, failure handling and validation:** Report only measured test results; no Netflix MediaFM equivalence or performance claim.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/mediafm-the-multimodal-ai-foundation-for-media-understanding-at-netflix-e8c28df82e2d). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
