@@ -2671,3 +2671,83 @@ The defining principle is:
 > **Multimodal understanding may be probabilistic; enterprise access, authorization, provenance and side effects must remain deterministic and auditable.**
 
 ---
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Multimodal Microsoft 365 knowledge and action experience.** Reuse documented canonical content model, multimodal intake, asynchronous ingestion, ACL-filtered hybrid retrieval, specialist agents and governed action gateway.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Multimodal intake fan-in
+
+![Multimodal-Enterprise-Copilot: Multimodal intake fan-in](docs/graphics/microsoft-azure/01-multimodal-intake-fan-in.svg)
+
+**Concept and step-by-step workflow:** Validate MIME, size and source rights; parse document/image or transcribe audio as appropriate, normalize content with page/time coordinates and source ID. Keep original files separate from derived text.
+
+**Diagram reading guide:** Text request → Canonical content; PDF and image parser → Canonical content; Audio transcription → Canonical content; Canonical content → Scoped storage. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Introduce Azure AI Document Intelligence and Azure Speech through replaceable parsers; retain local ingestion and canonical schema. Confirm configured region and supported file formats.
+
+**Expected outputs, failure handling and validation:** Reject corrupt or unsupported input and record partial extraction; no invented transcript or OCR facts.
+
+### 02. Document layout evidence
+
+![Multimodal-Enterprise-Copilot: Document layout evidence](docs/graphics/microsoft-azure/02-document-layout-evidence.svg)
+
+**Concept and step-by-step workflow:** Extract structured elements and bounding regions, preserve reading order and page references, chunk with document version and source provenance.
+
+**Diagram reading guide:** PDF page → OCR text; PDF page → Tables and figures; OCR text → Coordinate mapping; Tables and figures → Coordinate mapping; Coordinate mapping → Cited chunk. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse canonical document model and provenance; implement Document Intelligence output normalization without discarding source page coordinates.
+
+**Expected outputs, failure handling and validation:** Test table headers, scanned page and malformed OCR; unsupported figure details remain unknown.
+
+### 03. Hybrid enterprise retrieval
+
+![Multimodal-Enterprise-Copilot: Hybrid enterprise retrieval](docs/graphics/microsoft-azure/03-hybrid-enterprise-retrieval.svg)
+
+**Concept and step-by-step workflow:** Construct trusted tenant/ACL filter before both search paths, fuse candidates and rerank, verify citations against source versions. Do not let model alter filters.
+
+**Diagram reading guide:** Employee query → ACL-scoped lexical search; Employee query → ACL-scoped vector search; ACL-scoped lexical search → Rerank permitted chunks; ACL-scoped vector search → Rerank permitted chunks; Rerank permitted chunks → Grounded response. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse retrieval and authorization boundaries; add Azure AI Search provider with filter parity across lexical/vector requests and compare pgvector baseline.
+
+**Expected outputs, failure handling and validation:** Revoked access denies result; test filter override and missing evidence.
+
+### 04. Specialist handoff topology
+
+![Multimodal-Enterprise-Copilot: Specialist handoff topology](docs/graphics/microsoft-azure/04-specialist-handoff-topology.svg)
+
+**Concept and step-by-step workflow:** Route only needed modalities and tasks, join required typed outputs, separate read evidence from write proposals and verify all result-local citations.
+
+**Diagram reading guide:** Supervisor → Document intelligence; Supervisor → Knowledge agent; Supervisor → Action agent; Document intelligence → Verified result; Knowledge agent → Verified result; Action agent → Verified result. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse agent topology and action gateway; adapt optional Foundry model/hosting interfaces, keeping deterministic tool authorization outside generation.
+
+**Expected outputs, failure handling and validation:** Test failed modality and incomplete required branches; no unsupported action completion.
+
+### 05. Microsoft 365 document action
+
+![Multimodal-Enterprise-Copilot: Microsoft 365 document action](docs/graphics/microsoft-azure/05-microsoft-365-document-action.svg)
+
+**Concept and step-by-step workflow:** Propose exact file or message change, identify target resource and caller permission, request independent review and reconcile provider outcome after approved dispatch.
+
+**Diagram reading guide:** Evidence-backed draft → Resolve resource; Resolve resource → Check ACL and effect; Check ACL and effect → Human approval; Human approval → Reconcile action. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing approval and connector plane; implement approved Graph/Work IQ operation only after supported scopes and durable idempotency verified.
+
+**Expected outputs, failure handling and validation:** Changed document revision invalidates approval; uncertain write cannot blindly retry.
+
+### 06. Multimodal security and eval
+
+![Multimodal-Enterprise-Copilot: Multimodal security and eval](docs/graphics/microsoft-azure/06-multimodal-security-and-eval.svg)
+
+**Concept and step-by-step workflow:** Use fixtures with known text/tables/transcripts and denied documents; evaluate extraction independently from retrieval and action safety.
+
+**Diagram reading guide:** Synthetic media → Extraction accuracy; Synthetic media → Retrieval and citation; Synthetic media → DLP and effect safety; Extraction accuracy → Release gate; Retrieval and citation → Release gate; DLP and effect safety → Release gate. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing architecture test plan with mocked Azure parser/search and M365 adapters; use redacted trace IDs for failures.
+
+**Expected outputs, failure handling and validation:** Report modality-specific error and abstention; no measured Copilot product parity.
+
+References: [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
